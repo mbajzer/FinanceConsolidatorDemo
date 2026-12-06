@@ -1,0 +1,44 @@
+{
+  "name": "analistafin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/infrastructure/persistence/migrate.ts",
+    "parse": "tsx src/interfaces/cli/parse.ts",
+    "import": "tsx src/interfaces/cli/import.ts",
+    "carteira": "tsx src/interfaces/cli/carteira.ts",
+    "classificar": "tsx src/interfaces/cli/classificar.ts",
+    "pendencias": "tsx src/interfaces/cli/pendencias.ts",
+    "publicar": "tsx src/interfaces/cli/publicar.ts",
+    "cvm:baixar": "tsx src/interfaces/cli/cvm-baixar.ts",
+    "objetivo": "tsx src/interfaces/cli/objetivo.ts",
+    "aporte": "tsx src/interfaces/cli/aporte.ts",
+    "rebalancear": "tsx src/interfaces/cli/rebalancear.ts",
+    "build:edge": "esbuild src/interfaces/edge/simulate.ts --bundle --format=esm --platform=browser --target=es2022 --legal-comments=none --external:decimal.js --outfile=supabase/functions/simular/engine.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.9",
+    "decimal.js": "^10.6.0",
+    "drizzle-orm": "^0.45.4",
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^6.4.299",
+    "postgres": "^3.4.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.4"
+  }
+}

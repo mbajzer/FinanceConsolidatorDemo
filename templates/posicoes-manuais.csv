@@ -1,0 +1,8 @@
+instituicao;data_posicao;titular;tipo;nome;ticker;quantidade;preco_unitario;valor_bruto;custo;rendimento_bruto;ir_iof;valor_liquido;liquidez_dias;moeda_exposicao;emissor;taxa;vencimento;observacao
+# Linhas iniciadas com # são ignoradas. Um arquivo por instituição. Números em pt-BR (1.234,56) e datas dd/mm/aaaa.;;;;;;;;;;;;;;;;;;
+# tipo: ACAO, FII, ETF, BDR, TESOURO, RENDA_FIXA (ou CDB/LCI/LCA/CRA/CRI/DEBENTURE), FUNDO, PREVIDENCIA, CRIPTO, CAIXA, OUTRO;;;;;;;;;;;;;;;;;;
+# valor_bruto pode ser omitido se houver quantidade + preco_unitario. custo pode ser omitido se houver rendimento_bruto.;;;;;;;;;;;;;;;;;;
+# Exemplo;30/09/2026;PF;FUNDO;Fundo Exemplo RF;;;;10.000,00;;1.500,00;;;1;;;;;
+# Exemplo;30/09/2026;PF;CDB;CDB Banco Exemplo;;;;5.200,00;5.000,00;;45,00;;0;;Banco Exemplo;110% CDI;10/01/2028;
+# Exemplo;30/09/2026;PF;CRIPTO;Bitcoin;BTC;0,01;;4.000,00;;;;;0;;;;;
+# Exemplo;30/09/2026;PF;CAIXA;Saldo em conta;;;;250,00;;;;;0;;;;;

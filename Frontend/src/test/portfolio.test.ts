@@ -1,0 +1,23 @@
+import {describe,it,expect} from 'vitest';
+import {isStale,sortAllocations,valueFor,weightFor,rateLabel,filterPositions,pendingName,currency,date,percent,type Allocation} from '@/lib/portfolio';
+import {positions} from '@/lib/portfolio-demo';
+const row:Allocation={dimension:'ASSET_CLASS',bucket_code:'A',bucket_name:'A',gross_value:100,net_value:90,weight_pct_gross:20,weight_pct_net:18,positions_count:1,sort_order:5};
+describe('Portfolio requirements',()=>{
+it('flags only lag greater than seven days',()=>{expect(isStale(7)).toBe(false);expect(isStale(8)).toBe(true)});
+it('places unclassified last regardless of sort order',()=>{expect(sortAllocations([{...row,bucket_code:'__NAO_CLASSIFICADO__',sort_order:-1},row,{...row,bucket_code:'B',sort_order:1}]).map(r=>r.bucket_code)).toEqual(['B','A','__NAO_CLASSIFICADO__'])});
+it('switches gross and net values',()=>{expect(valueFor(row,'gross')).toBe(100);expect(valueFor(row,'net')).toBe(90)});
+it('switches gross and net weights',()=>{expect(weightFor(row,'gross')).toBe(20);expect(weightFor(row,'net')).toBe(18)});
+it('formats indexed rates',()=>{expect(rateLabel({rate:112,rate_type:'PCT_OF_INDEX',indexer:'CDI'})).toBe('112,00% CDI')});
+it('formats index plus spread',()=>{expect(rateLabel({rate:6.25,rate_type:'INDEX_PLUS_SPREAD',indexer:'IPCA'})).toBe('IPCA + 6,25%')});
+it('formats fixed rates',()=>{expect(rateLabel({rate:12.8,rate_type:'FIXED',indexer:null})).toBe('Pré 12,80%')});
+it('leaves null rates empty',()=>{expect(rateLabel({rate:null,rate_type:'FIXED',indexer:null})).toBe('')});
+it('labels null classification pending',()=>{expect(pendingName(null)).toBe('Pendente')});
+it('searches ticker and name case insensitively',()=>{expect(filterPositions(positions,'itub4',{}).map(p=>p.id)).toEqual(['4']);expect(filterPositions(positions,'tesouro',{}).map(p=>p.id)).toEqual(['1'])});
+it('filters account array membership',()=>{expect(filterPositions(positions,'',{accounts:'Conta internacional'}).map(p=>p.id)).toEqual(['3'])});
+it('filters null dimension as pending',()=>{expect(filterPositions(positions,'',{asset_class_name:'Pendente'}).map(p=>p.id)).toEqual(['8'])});
+it('sorts positions gross descending',()=>{expect(filterPositions(positions.filter(p=>['1','4'].includes(p.id)).reverse(),'',{}).map(p=>p.id)).toEqual(['1','4'])});
+it('formats BRL',()=>{expect(currency(1234.56).replace(/\s/g,' ')).toBe('R$ 1.234,56')});
+it('formats dates dd/mm/yyyy',()=>{expect(date('2026-10-12')).toBe('12/10/2026')});
+it('formats percentages with two decimals',()=>{expect(percent(2.5)).toBe('2,50%')});
+it('formats null monetary amounts as a dash',()=>{expect(currency(null)).toBe('—')});
+});

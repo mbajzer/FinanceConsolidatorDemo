@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Dados locais e extratos reais (contêm dados pessoais) — NUNCA versionar
+data/
+/*.pdf
+/*.xlsx
+/*.xls
+/*.csv
+
+# Cache local do Supabase CLI (projeto vinculado); recriado com `supabase link`
+supabase/.temp/
+
+# Credenciais locais — NUNCA versionar
+*.secret
+credentials*

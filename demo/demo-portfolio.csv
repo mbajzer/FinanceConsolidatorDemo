@@ -1,0 +1,9 @@
+instituicao;data_posicao;titular;tipo;nome;ticker;quantidade;preco_unitario;valor_bruto;custo;rendimento_bruto;ir_iof;valor_liquido;liquidez_dias;moeda_exposicao;emissor;taxa;vencimento;observacao
+Demo Broker;30/09/2026;PF;TESOURO;Tesouro IPCA+ 2029;;;;245.000,00;218.000,00;;;;1;BRL;Tesouro Nacional;IPCA + 6,25%;15/05/2029;
+Demo Broker;30/09/2026;PF;CDB;CDB Banco Exemplo 112% CDI;;;;180.000,00;165.000,00;;;;0;BRL;Banco Exemplo;112% CDI;12/10/2028;
+Demo Broker;30/09/2026;PF;ETF;Vanguard S&P 500 ETF;VOO;56;2.771,43;155.200,00;130.000,00;;;;2;USD;;;;
+Demo Broker;30/09/2026;PF;ACAO;Banco Exemplo ON;EXEM3;2600;37,77;98.200,00;85.300,00;;;;2;BRL;;;;
+Demo Broker;30/09/2026;PF;LCI;LCI Banco Exemplo 95% CDI;;;;85.000,00;80.000,00;;;;0;BRL;Banco Exemplo;95% CDI;20/08/2027;
+Demo Broker;30/09/2026;PF;FII;Fundo Imobiliario Exemplo;FIIX11;430;152,18;65.438,39;60.000,00;;;;2;BRL;;;;
+Demo Broker;30/09/2026;PF;FUNDO;Fundo Multimercado Exemplo;;;;62.921,53;55.000,00;;;;30;BRL;;;;
+Demo Broker;30/09/2026;PF;CAIXA;Saldo em conta;;;;28.450,75;;;;;0;BRL;;;;

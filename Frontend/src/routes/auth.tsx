@@ -1,0 +1,14 @@
+import {createFileRoute,Link,useNavigate} from '@tanstack/react-router';
+import {useState,type FormEvent} from 'react';
+import {ArrowRight,ShieldCheck} from 'lucide-react';
+import {Brand} from '@/components/portfolio-shell';
+import {Button} from '@/components/ui/button';
+import {pageHead} from '@/lib/portfolio';
+import {supabase} from '@/integrations/supabase/client';
+import {usePortfolio} from '@/components/portfolio-data';
+export const Route=createFileRoute('/auth')({head:()=>pageHead('Acessar conta','Acesse sua carteira consolidada no AnalistaFin.'),component:Auth});
+function Auth(){
+  const navigate=useNavigate();const {user}=usePortfolio();const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+  async function signIn(event:FormEvent){event.preventDefault();setBusy(true);setError('');try{const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error){setError(error.code==='invalid_credentials'?'E-mail ou senha incorretos.':error.code==='email_not_confirmed'?'Confirme seu e-mail antes de entrar.':'Não foi possível entrar. Verifique seus dados e tente novamente.');return}setPassword('');await navigate({to:'/'});}catch{setError('Não foi possível conectar. Tente novamente.')}finally{setBusy(false)}}
+  return <div className="auth-screen"><div className="auth-brand"><Brand/><div className="auth-statement"><h1 className="mt-16 text-4xl font-semibold leading-snug">Seu patrimônio.<br/>Uma visão completa.</h1><p className="mt-6 leading-7 opacity-60">AnalistaFin — Carteira Consolidada</p><div className="mt-20 flex items-center gap-2 text-xs opacity-60"><ShieldCheck size={17}/>Acesso seguro e somente leitura</div></div></div><div className="auth-form"><div className="auth-form-inner"><h2 className="text-2xl font-bold">Bem-vindo de volta</h2><p className="mt-2 mb-6 text-muted-foreground">Acesse sua conta existente no AnalistaFin.</p><form onSubmit={signIn}><label className="text-xs font-semibold">E-mail<input className="auth-input" type="email" placeholder="seu@email.com" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} disabled={busy} required/></label><label className="text-xs font-semibold">Senha<input className="auth-input" type="password" placeholder="Sua senha" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} disabled={busy} required/></label>{error&&<p role="alert" className="warning-banner mb-4">{error}</p>}<Button type="submit" disabled={busy} size="lg" className="w-full">{busy?'Entrando…':'Entrar'}<ArrowRight/></Button></form>{user&&<div className="mt-8 border-t border-border pt-6 text-center"><Button asChild variant="outline"><Link to="/">Voltar à carteira<ArrowRight/></Link></Button></div>}</div></div></div>
+}

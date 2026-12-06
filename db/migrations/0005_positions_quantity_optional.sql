@@ -1,0 +1,1 @@
+ALTER TABLE "positions" ALTER COLUMN "quantity" DROP NOT NULL;

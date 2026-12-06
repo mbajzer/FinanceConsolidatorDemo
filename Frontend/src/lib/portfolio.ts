@@ -1,0 +1,19 @@
+export type Mode = 'gross' | 'net';
+export const dimensions = [{key:'ASSET_CLASS',label:'Classe',field:'asset_class_name'},{key:'STRATEGY',label:'Estratégia',field:'strategy_name'},{key:'RF_INDEXER',label:'Renda Fixa',field:'rf_indexer_name'},{key:'LIQUIDITY',label:'Liquidez',field:'liquidity_name'},{key:'GEOGRAPHY',label:'Geografia',field:'geography_name'},{key:'CURRENCY',label:'Moeda',field:'currency_name'}] as const;
+export interface Summary { total_gross:number; total_net:number; cash:number; positions_count:number; accounts_count:number; as_of_date:string; pending_count:number; warnings:string[] }
+export interface Allocation { dimension:string; bucket_code:string; bucket_name:string; gross_value:number; net_value:number; weight_pct_gross:number; weight_pct_net:number; positions_count:number; sort_order:number }
+export interface Account { label:string; institution:string; holder_type:string; as_of_date:string; gross_value:number; lag_days:number }
+export interface Position { id:string; name:string; ticker:string|null; asset_class_name:string|null; strategy_name:string|null; liquidity_name:string|null; geography_name:string|null; currency_name:string|null; rf_indexer_code:string|null; rf_indexer_name:string|null; asset_type:string; accounts:string[]; gross_value:number; net_value:number; weight_pct_gross:number; weight_pct_net:number; maturity_date:string|null; rate_type:string|null; rate:number|null; indexer:string|null; tax_exempt:boolean|null; quantity:number|null; cost_basis:number|null; [key:string]:string|number|boolean|null|string[] }
+export interface Pending { kind:string; asset_label:string; gross_value:number; dimension:string|null; suggestion:string|null; confidence:string|null; source:string|null }
+export const currency=(value:number|null|undefined)=>value==null?'—':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
+export const decimal=(value:number)=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+export const percent=(value:number)=>`${decimal(value)}%`;
+export const date=(value:string|null|undefined)=>value?new Date(`${value.slice(0,10)}T12:00:00`).toLocaleDateString('pt-BR'):'—';
+export const pendingName=(value:unknown)=>value==null?'Pendente':String(value);
+export const isStale=(lag:number)=>lag>7;
+export const valueFor=(row:Allocation,mode:Mode)=>mode==='gross'?row.gross_value:row.net_value;
+export const weightFor=(row:Allocation|Position,mode:Mode)=>mode==='gross'?row.weight_pct_gross:row.weight_pct_net;
+export const sortAllocations=(rows:Allocation[])=>[...rows].sort((a,b)=>Number(a.bucket_code==='__NAO_CLASSIFICADO__')-Number(b.bucket_code==='__NAO_CLASSIFICADO__')||a.sort_order-b.sort_order);
+export function rateLabel(p:Pick<Position,'rate'|'rate_type'|'indexer'>){if(p.rate==null||p.rate_type==null)return '';const rate=decimal(p.rate);if(p.rate_type==='PCT_OF_INDEX')return `${rate}% ${p.indexer??''}`.trim();if(p.rate_type==='INDEX_PLUS_SPREAD')return `${p.indexer??''} + ${rate}%`.trim();if(p.rate_type==='FIXED')return `Pré ${rate}%`;return '';}
+export function filterPositions(rows:Position[],search:string,filters:Record<string,string>){return rows.filter(p=>(`${p.name} ${p.ticker??''}`).toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))&&Object.entries(filters).every(([key,value])=>!value||(key==='accounts'?p.accounts.includes(value):pendingName(p[key])===value))).sort((a,b)=>b.gross_value-a.gross_value);}
+export function pageHead(title:string,description:string){return {meta:[{title:`${title} | AnalistaFin`},{name:'description',content:description},{property:'og:title',content:`${title} | AnalistaFin`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
